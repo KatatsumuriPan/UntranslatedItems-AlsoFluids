@@ -1,5 +1,21 @@
 // Add any additional repositories for your dependencies here
 
 repositories {
+    // ひとまず応急処置
+    ivy {
+        name = 'GTNH LegacyLauncher GitHub'
+        url = uri('https://github.com/GTNewHorizons/LegacyLauncher/releases/download/')
 
+        patternLayout {
+            artifact '[revision]/[artifact]-[revision](-[classifier]).[ext]'
+        }
+
+        metadataSources {
+            artifact()
+        }
+
+        content {
+            includeVersion('net.minecraft', 'launchwrapper', '1.17.2')
+        }
+    }
 }

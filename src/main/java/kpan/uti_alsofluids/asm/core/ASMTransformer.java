@@ -49,11 +49,19 @@ public class ASMTransformer implements IClassTransformer {
 				cr.accept(cv, 0);
 				return cw.toByteArray();
 			}
-			//byte配列を読み込み、利用しやすい形にする。
+			if (transformedName.equals("mezz.jei.plugins.vanilla.ingredients.fluid.FluidStackRenderer")) {
+				ClassReader cr = new ClassReader(bytes);
+				ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+				ClassVisitor cv = cw;
+				cv = TF_FluidStackRenderer.appendVisitor(cv, transformedName);
+				cr.accept(cv, 0);
+				return cw.toByteArray();
+			}
+			// byte配列を読み込み、利用しやすい形にする。
 			ClassReader cr = new ClassReader(bytes);
-			//これのvisitを呼ぶことによって情報が溜まっていく。
-			ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_FRAMES);//maxStack,maxLocal,frameの全てを計算
-			//Adapterを通して書き換え出来るようにする。
+			// これのvisitを呼ぶことによって情報が溜まっていく。
+			ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_FRAMES);// maxStack,maxLocal,frameの全てを計算
+			// Adapterを通して書き換え出来るようにする。
 			ClassVisitor cv = cw;
 			cv = TF_AEFluidConfigSlot.appendVisitor(cv, transformedName);
 			cv = TF_AEFluidDisplayWidget.appendVisitor(cv, transformedName);
@@ -62,7 +70,6 @@ public class ASMTransformer implements IClassTransformer {
 			cv = TF_FluidRegistry_LAVA.appendVisitor(cv, transformedName);
 			cv = TF_FluidRegistry_WATER.appendVisitor(cv, transformedName);
 			cv = TF_FluidStack.appendVisitor(cv, transformedName);
-			cv = TF_FluidStackRenderer.appendVisitor(cv, transformedName);
 			cv = TF_GuiCraft__.appendVisitor(cv, transformedName);
 			cv = kpan.uti_alsofluids.asm.tf.integration.p455w0rd.wct.TF_GuiCraft__.appendVisitor(cv, transformedName);
 			cv = kpan.uti_alsofluids.asm.tf.integration.p455w0rd.wpt.TF_GuiCraft__.appendVisitor(cv, transformedName);
@@ -82,12 +89,12 @@ public class ASMTransformer implements IClassTransformer {
 			if (cv == cw)
 				return bytes;
 
-			//元のクラスと同様の順番でvisitメソッドを呼んでくれる
+			// 元のクラスと同様の順番でvisitメソッドを呼んでくれる
 			cr.accept(cv, 0);
 
 			byte[] new_bytes = cw.toByteArray();
 
-			//Writer内の情報をbyte配列にして返す。
+			// Writer内の情報をbyte配列にして返す。
 			return new_bytes;
 		} catch (Exception e) {
 			System.out.println(e.getMessage());

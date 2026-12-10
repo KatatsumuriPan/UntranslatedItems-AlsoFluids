@@ -1,5 +1,9 @@
 # Change Log
 
+### [1.12.2-forge-1.9.0](https://github.com/KatatsumuriPan/UntranslatedItems-AlsoFluids/releases/tag/1.12.2-forge-1.9.0) - 2024-12-10
+
+- Fix crashing bug with Had Enough Items 4.38.1.
+
 ### [1.12.2-forge-1.8.0](https://github.com/KatatsumuriPan/UntranslatedItems-AlsoFluids/releases/tag/1.12.2-forge-1.8.0) - 2024-09-06
 
 - Fix crashing bug with Fossils and Archeology Revival. (UTI's compat with Llibrary was broken.)
