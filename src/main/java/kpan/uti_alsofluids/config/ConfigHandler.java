@@ -37,7 +37,7 @@ public class ConfigHandler {
 
 	public static void preInit(FMLPreInitializationEvent event) {
 		MinecraftForge.EVENT_BUS.register(new ConfigEventHandler());
-		config = new Configuration(new File(event.getModConfigurationDirectory() + "/" + ModTagsGenerated.MODID + ".cfg"), ConfigHolder.getVersion(), true);
+		config = new Configuration(new File(event.getModConfigurationDirectory() + "/" + ModTagsGenerated.MOD_ID + ".cfg"), ConfigHolder.getVersion(), true);
 		config.load();
 		ConfigHolder.updateVersion(config);
 		syncAll();

@@ -227,7 +227,7 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 	private static String mixinTarget = null;
 
 	public static ClassVisitor transformAccessor(ClassVisitor cv, String transformedName) {
-		if (mixinTarget == null || !transformedName.startsWith(ModTagsGenerated.MODGROUP + ".asm.acc."))
+		if (mixinTarget == null || !transformedName.startsWith(ModTagsGenerated.ROOT_PACKAGE + ".asm.acc."))
 			return cv;
 
 		cv = new MyClassVisitor(cv, transformedName, 0) {

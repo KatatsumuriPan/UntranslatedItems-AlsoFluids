@@ -8,7 +8,7 @@ public class ConfigEventHandler {
 
 	@SubscribeEvent
 	public void onConfigChanged(OnConfigChangedEvent event) {
-		if (event.getModID().equals(ModTagsGenerated.MODID)) {
+		if (event.getModID().equals(ModTagsGenerated.MOD_ID)) {
 			ConfigHandler.syncAll();
 		}
 	}

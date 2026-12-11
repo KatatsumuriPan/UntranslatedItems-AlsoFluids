@@ -7,7 +7,7 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin.MCVersion;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin.Name;
 
-@IFMLLoadingPlugin.TransformerExclusions({ModTagsGenerated.MODGROUP + ".asm.core.", ModTagsGenerated.MODGROUP + ".asm.tf.", ModTagsGenerated.MODGROUP + ".util.MyReflectionHelper"})
+@IFMLLoadingPlugin.TransformerExclusions({ModTagsGenerated.ROOT_PACKAGE + ".asm.core.", ModTagsGenerated.ROOT_PACKAGE + ".asm.tf.", ModTagsGenerated.ROOT_PACKAGE + ".util.MyReflectionHelper"})
 @Name("AsmPlugin")
 @MCVersion("1.12.2")
 public class AsmPlugin implements IFMLLoadingPlugin {
