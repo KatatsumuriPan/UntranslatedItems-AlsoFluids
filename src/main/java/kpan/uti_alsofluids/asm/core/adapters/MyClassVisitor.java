@@ -1,7 +1,8 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
-import kpan.uti_alsofluids.asm.core.AsmUtil;
 import org.objectweb.asm.ClassVisitor;
+
+import kpan.uti_alsofluids.asm.core.AsmUtil;
 
 public class MyClassVisitor extends ClassVisitor {
 

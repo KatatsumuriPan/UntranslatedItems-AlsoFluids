@@ -3,7 +3,6 @@ package kpan.uti_alsofluids.util;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -45,7 +44,7 @@ public class MyReflectionHelper {
 		}
 	}
 
-	//インライン展開されるfinal(プリミティブや文字列)は変更しても無駄
+	// インライン展開されるfinal(プリミティブや文字列)は変更しても無駄
 
 	@SuppressWarnings("unchecked")
 	public static <T, E> T getPrivateField(@Nonnull E instance, String fieldName) throws UnableToAccessFieldException {
@@ -164,7 +163,7 @@ public class MyReflectionHelper {
 		}
 	}
 
-	//マイクラ限定Obfuscated対応のリフレクション
+	// マイクラ限定Obfuscated対応のリフレクション
 
 	@SuppressWarnings("unchecked")
 	public static <T, E> T getObfPrivateValue(E instance, String fieldName, @Nullable String fieldSrgName) throws UnableToAccessFieldException {

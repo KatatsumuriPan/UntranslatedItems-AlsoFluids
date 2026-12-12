@@ -1,5 +1,13 @@
 package kpan.uti_alsofluids.asm.core;
 
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import javax.annotation.Nullable;
+
 import com.google.common.base.Strings;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
@@ -7,22 +15,15 @@ import com.google.common.collect.ImmutableBiMap;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.objectweb.asm.ClassReader;
+
 import kpan.uti_alsofluids.util.MyReflectionHelper;
 import net.minecraft.launchwrapper.LaunchClassLoader;
 import net.minecraftforge.fml.common.FMLLog;
 import net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper;
 import net.minecraftforge.fml.common.patcher.ClassPatchManager;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.LogManager;
-import org.objectweb.asm.ClassReader;
-
-import javax.annotation.Nullable;
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Set;
 
 public class MyAsmNameRemapper {
 
@@ -31,7 +32,7 @@ public class MyAsmNameRemapper {
 	private static final Map<String, BiMap<NameDescPair, NameDescPair>> methodObfSrgMap = Maps.newHashMap();
 	private static final Set<String> srgMcpLoadedSet = Sets.newHashSet();
 
-	//FMLDeobfuscatingRemapper
+	// FMLDeobfuscatingRemapper
 	private static Map<String, Map<String, String>> rawFieldMaps;
 	private static Map<String, Map<String, String>> rawMethodMaps;
 
@@ -141,7 +142,7 @@ public class MyAsmNameRemapper {
 			mergeSuperMaps(obfName, superName, interfaces);
 			srgMcpLoadedSet.add(obfName);
 		} catch (IOException e) {
-			FMLLog.log.error("Error getting patched resource:", e);//for java8
+			FMLLog.log.error("Error getting patched resource:", e);// for java8
 			//			FMLLog.getLogger().error("Error getting patched resource:", e);//for java7
 		}
 	}

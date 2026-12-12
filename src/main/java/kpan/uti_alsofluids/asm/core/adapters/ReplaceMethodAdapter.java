@@ -1,14 +1,15 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
-import kpan.uti_alsofluids.asm.core.AsmUtil;
-import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper;
-import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.MethodRemap;
+import java.util.Arrays;
+import java.util.Objects;
+import javax.annotation.Nullable;
+
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 
-import javax.annotation.Nullable;
-import java.util.Arrays;
-import java.util.Objects;
+import kpan.uti_alsofluids.asm.core.AsmUtil;
+import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper;
+import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.MethodRemap;
 
 public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 
@@ -18,7 +19,7 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 	@Nullable
 	protected String runtimeGenerics;
 	@Nullable
-	protected String[] runtimeExceptions;//RuntimeExceptionではなくExceptionのRuntime名
+	protected String[] runtimeExceptions;// RuntimeExceptionではなくExceptionのRuntime名
 	protected boolean useAccess = false;
 	protected boolean useGenerics = false;
 	protected boolean useExceptions = false;
@@ -61,7 +62,7 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 				runtimeGenerics = signature;
 			if (!useExceptions)
 				runtimeExceptions = exceptions;
-			return null;//既存のを削除、visitEndで追加
+			return null;// 既存のを削除、visitEndで追加
 		} else
 			return super.visitMethod(access, name, desc, signature, exceptions);
 	}
@@ -73,7 +74,7 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 			if (mv != null) {
 				mv.visitCode();
 				methodBody(mv);
-				mv.visitMaxs(0, 0);//引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
+				mv.visitMaxs(0, 0);// 引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
 				mv.visitEnd();
 			}
 			success();
@@ -104,7 +105,7 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 		}
 		return true;
 	}
-	//Java7との互換性のために、Objects.equalsを使用してない
+	// Java7との互換性のために、Objects.equalsを使用してない
 	private static boolean equals(Object a, Object b) {
 		return Objects.equals(a, b);
 	}

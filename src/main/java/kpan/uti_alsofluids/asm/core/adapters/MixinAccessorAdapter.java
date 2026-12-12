@@ -1,13 +1,13 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
-import kpan.uti_alsofluids.ModTagsGenerated;
-import kpan.uti_alsofluids.asm.core.AccessTransformerForMixin;
-import kpan.uti_alsofluids.asm.core.AsmTypes;
-import kpan.uti_alsofluids.asm.core.AsmTypes.MethodDesc;
-import kpan.uti_alsofluids.asm.core.AsmUtil;
-import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper;
-import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.FieldRemap;
-import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.MethodRemap;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+
 import org.apache.commons.lang3.ArrayUtils;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.ClassVisitor;
@@ -18,13 +18,14 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.TypePath;
 
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
+import kpan.uti_alsofluids.ModTagsGenerated;
+import kpan.uti_alsofluids.asm.core.AccessTransformerForMixin;
+import kpan.uti_alsofluids.asm.core.AsmTypes;
+import kpan.uti_alsofluids.asm.core.AsmTypes.MethodDesc;
+import kpan.uti_alsofluids.asm.core.AsmUtil;
+import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper;
+import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.FieldRemap;
+import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.MethodRemap;
 
 public class MixinAccessorAdapter extends MyClassVisitor {
 
@@ -65,7 +66,7 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 		for (Method method : accessor.getMethods()) {
 			String methodName = method.getName();
 			if (methodName.startsWith("get_")) {
-				//getter
+				// getter
 				String deobf_name = methodName.substring("get_".length());
 				Class<?> type = method.getReturnType();
 				boolean is_static = Modifier.isStatic(method.getModifiers());
@@ -81,7 +82,7 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 					if ((srg_name != null && !deobf_name.equals(srg_name)) || !deobf_name.equals(runtime_name))
 						throw new IllegalStateException("Field duplicated!:" + methodName);
 					if (!fieldInfoMap.containsKey(runtime_name)) {
-						String runtimeGenerics = null;//TODO
+						String runtimeGenerics = null;// TODO
 						FieldVisitor fv = visitField(Opcodes.ACC_PUBLIC | (is_static ? Opcodes.ACC_STATIC : 0), runtime_name, runtime_desc, runtimeGenerics, null);
 						if (fv != null)
 							fv.visitEnd();
@@ -105,12 +106,12 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 						mv.visitFieldInsn(Opcodes.GETFIELD, MyAsmNameRemapper.runtimeClass(deobfTargetClassName), runtime_name, runtime_desc);
 					}
 					mv.visitInsn(AsmUtil.toReturnOpcode(runtime_desc));
-					mv.visitMaxs(0, 0);//引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
+					mv.visitMaxs(0, 0);// 引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
 					mv.visitEnd();
 				}
 
 			} else if (methodName.startsWith("set_")) {
-				//setter
+				// setter
 				String deobf_name = methodName.substring("set_".length());
 				Class<?> type = method.getParameterTypes()[0];
 				boolean is_static = Modifier.isStatic(method.getModifiers());
@@ -126,7 +127,7 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 					if ((srg_name != null && !deobf_name.equals(srg_name)) || !deobf_name.equals(runtime_name))
 						throw new IllegalStateException("Field duplicated!:" + methodName);
 					if (!fieldInfoMap.containsKey(runtime_name)) {
-						String runtimeGenerics = null;//TODO
+						String runtimeGenerics = null;// TODO
 						FieldVisitor fv = visitField(Opcodes.ACC_PUBLIC | (is_static ? Opcodes.ACC_STATIC : 0), runtime_name, runtime_desc, runtimeGenerics, null);
 						if (fv != null)
 							fv.visitEnd();
@@ -152,14 +153,14 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 						mv.visitFieldInsn(Opcodes.PUTFIELD, MyAsmNameRemapper.runtimeClass(deobfTargetClassName), runtime_name, runtime_desc);
 					}
 					mv.visitInsn(Opcodes.RETURN);
-					mv.visitMaxs(0, 0);//引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
+					mv.visitMaxs(0, 0);// 引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
 					mv.visitEnd();
 				}
 			} else if (method.getAnnotation(NewMethod.class) != null) {
-				//staticじゃないならinterfaceがメソッドを持ってるので問題ない
-				//staticなものは無効とする
+				// staticじゃないならinterfaceがメソッドを持ってるので問題ない
+				// staticなものは無効とする
 			} else {
-				//bridge
+				// bridge
 				String method_desc = AsmUtil.toDesc(method);
 				boolean is_static = Modifier.isStatic(method.getModifiers());
 
@@ -190,12 +191,12 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 					if (mv != null) {
 						mv.visitCode();
 						int offset = 0;
-						//this
+						// this
 						if (!is_static) {
 							mv.visitVarInsn(Opcodes.ALOAD, 0);
 							offset = 1;
 						}
-						//params
+						// params
 						for (int i = 0; i < method.getParameterCount(); i++) {
 							int opcode = AsmUtil.toLoadOpcode(AsmUtil.toDesc(method.getParameterTypes()[i]));
 							mv.visitVarInsn(opcode, offset);
@@ -204,17 +205,17 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 							else
 								offset += 1;
 						}
-						//invoke
+						// invoke
 						if (is_static)
 							mv.visitMethodInsn(Opcodes.INVOKESTATIC, MyAsmNameRemapper.runtimeClass(deobfTargetClassName), runtime_name, runtime_desc, false);
 						else if (is_private)
 							mv.visitMethodInsn(Opcodes.INVOKESPECIAL, MyAsmNameRemapper.runtimeClass(deobfTargetClassName), runtime_name, runtime_desc, false);
 						else
 							mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, MyAsmNameRemapper.runtimeClass(deobfTargetClassName), runtime_name, runtime_desc, false);
-						//return
+						// return
 						mv.visitInsn(AsmUtil.toReturnOpcode(AsmUtil.toDesc(method.getReturnType())));
 
-						mv.visitMaxs(0, 0);//引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
+						mv.visitMaxs(0, 0);// 引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
 						mv.visitEnd();
 					}
 				}
@@ -311,27 +312,27 @@ public class MixinAccessorAdapter extends MyClassVisitor {
 						@Override
 						public void visitEnd() {
 							if (name.startsWith("get_")) {
-								//invoke
+								// invoke
 								mv.visitMethodInsn(Opcodes.INVOKESTATIC, mixinTarget.replace('.', '/'), name, desc, false);
-								//return
+								// return
 								mv.visitInsn(AsmUtil.toReturnOpcode(desc.substring("()".length())));
 							} else if (name.startsWith("set_")) {
-								//params
+								// params
 								mv.visitVarInsn(AsmUtil.toLoadOpcode(desc.substring(1, desc.length() - 2)), 0);
-								//invoke
+								// invoke
 								mv.visitMethodInsn(Opcodes.INVOKESTATIC, mixinTarget.replace('.', '/'), name, desc, false);
-								//return
+								// return
 								mv.visitInsn(Opcodes.RETURN);
 							} else {
 								MethodDesc md = MethodDesc.fromMethodDesc(desc);
-								//params
+								// params
 								AsmUtil.loadLocals(mv, md.paramsDesc, 0);
-								//invoke
+								// invoke
 								mv.visitMethodInsn(Opcodes.INVOKESTATIC, mixinTarget.replace('.', '/'), name, desc, false);
-								//return
+								// return
 								mv.visitInsn(AsmUtil.toReturnOpcode(md.returnDesc));
 							}
-							mv.visitMaxs(0, 0);//引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
+							mv.visitMaxs(0, 0);// 引数は無視され、再計算される(Write時に再計算されるのでtrace時点では0,0のまま)
 							super.visitEnd();
 						}
 					};

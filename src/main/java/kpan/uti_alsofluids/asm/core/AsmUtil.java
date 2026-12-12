@@ -2,8 +2,7 @@ package kpan.uti_alsofluids.asm.core;
 
 import java.lang.reflect.Method;
 import javax.annotation.Nullable;
-import kpan.uti_alsofluids.ModTagsGenerated;
-import net.minecraftforge.fml.relauncher.FMLLaunchHandler;
+
 import org.apache.commons.lang3.NotImplementedException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -13,6 +12,9 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.util.Textifier;
 import org.objectweb.asm.util.TraceMethodVisitor;
+
+import kpan.uti_alsofluids.ModTagsGenerated;
+import net.minecraftforge.fml.relauncher.FMLLaunchHandler;
 
 public class AsmUtil {
 	public static final int ASM_VER = Opcodes.ASM5;

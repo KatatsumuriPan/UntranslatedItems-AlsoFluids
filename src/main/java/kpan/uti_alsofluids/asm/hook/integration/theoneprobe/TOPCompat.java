@@ -1,7 +1,6 @@
 package kpan.uti_alsofluids.asm.hook.integration.theoneprobe;
 
 import java.util.function.Function;
-
 import javax.annotation.Nullable;
 
 import mcjty.theoneprobe.api.ITheOneProbe;

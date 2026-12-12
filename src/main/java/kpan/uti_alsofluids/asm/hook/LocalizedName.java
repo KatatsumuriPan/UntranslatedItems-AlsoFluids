@@ -11,7 +11,7 @@ public class LocalizedName {
 	public static LanguageMapUs langmapus = LanguageMapUs.getInstanceUs();
 
 	public static boolean showLocalize() {
-		//ModLib.isLangを使いたかったがmcp名環境では非常に面倒なため断念
+		// ModLib.isLangを使いたかったがmcp名環境では非常に面倒なため断念
 		if (Minecraft.getMinecraft().gameSettings != null && Minecraft.getMinecraft().gameSettings.language.equals("en_US"))
 			return false;
 		return ConfigHolder.client.showLocalizedName;

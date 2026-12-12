@@ -1,12 +1,13 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
 import kpan.uti_alsofluids.asm.core.AsmTypes.MethodDesc;
 import kpan.uti_alsofluids.asm.core.AsmUtil;
 import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper;
 import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.MethodRemap;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
 
 public class ReplaceRefMethodAdapter extends ReplaceMethodAdapter {
 
@@ -40,22 +41,22 @@ public class ReplaceRefMethodAdapter extends ReplaceMethodAdapter {
 		boolean is_static = (access & Opcodes.ACC_STATIC) != 0;
 		int offset = 0;
 
-		//this
+		// this
 		if (!is_static) {
 			mv.visitVarInsn(Opcodes.ALOAD, 0);
 			offset = 1;
 		}
 
-		//params
+		// params
 		AsmUtil.loadLocals(mv, runtimeParams, offset);
 
-		//invoke
+		// invoke
 		if (is_static)
 			mv.visitMethodInsn(Opcodes.INVOKESTATIC, refClass, originalName, runtimeDesc, false);
 		else
 			mv.visitMethodInsn(Opcodes.INVOKESTATIC, refClass, originalName, AsmUtil.toMethodDesc(runtimeReturnType, runtimeClassForRefMethodParam, runtimeParams), false);
 
-		//return
+		// return
 		mv.visitInsn(AsmUtil.toReturnOpcode(runtimeReturnType));
 	}
 

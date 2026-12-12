@@ -1,9 +1,9 @@
 package kpan.uti_alsofluids.asm.core;
 
-import kpan.uti_alsofluids.ModTagsGenerated;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import kpan.uti_alsofluids.ModTagsGenerated;
 
 public class AsmTypes {
 

@@ -1,5 +1,9 @@
 package kpan.uti_alsofluids.asm.core;
 
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.ClassWriter;
+
 import kpan.uti_alsofluids.asm.tf.TF_Fluid;
 import kpan.uti_alsofluids.asm.tf.TF_FluidRegistry_LAVA;
 import kpan.uti_alsofluids.asm.tf.TF_FluidRegistry_WATER;
@@ -22,9 +26,6 @@ import kpan.uti_alsofluids.asm.tf.integration.jei.TF_FluidStackRenderer;
 import kpan.uti_alsofluids.asm.tf.integration.theoneprobe.TF_OverlayRenderer;
 import kpan.uti_alsofluids.asm.tf.integration.unlocalizeditems.TF_LanguageMapUs;
 import net.minecraft.launchwrapper.IClassTransformer;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.ClassWriter;
 
 public class ASMTransformer implements IClassTransformer {
 

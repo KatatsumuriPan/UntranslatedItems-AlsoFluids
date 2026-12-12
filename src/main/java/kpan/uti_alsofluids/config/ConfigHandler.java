@@ -1,9 +1,16 @@
 package kpan.uti_alsofluids.config;
 
+import java.io.File;
+import java.lang.reflect.Field;
+import java.util.List;
+import java.util.Set;
+import javax.annotation.Nullable;
+
 import com.google.common.base.Joiner;
 import com.google.common.collect.Lists;
 import com.google.common.primitives.Doubles;
 import com.google.common.primitives.Longs;
+
 import kpan.uti_alsofluids.ModTagsGenerated;
 import kpan.uti_alsofluids.config.ConfigAnnotations.BooleanValue;
 import kpan.uti_alsofluids.config.ConfigAnnotations.Comment;
@@ -23,12 +30,6 @@ import net.minecraftforge.fml.client.config.DummyConfigElement.DummyCategoryElem
 import net.minecraftforge.fml.client.config.IConfigElement;
 import net.minecraftforge.fml.common.FMLLog;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-
-import javax.annotation.Nullable;
-import java.io.File;
-import java.lang.reflect.Field;
-import java.util.List;
-import java.util.Set;
 
 public class ConfigHandler {
 

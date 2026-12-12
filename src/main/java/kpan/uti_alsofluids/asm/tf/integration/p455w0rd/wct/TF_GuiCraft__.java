@@ -1,13 +1,14 @@
 package kpan.uti_alsofluids.asm.tf.integration.p455w0rd.wct;
 
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.MethodVisitor;
+
 import kpan.uti_alsofluids.asm.core.AsmTypes;
 import kpan.uti_alsofluids.asm.core.AsmUtil;
 import kpan.uti_alsofluids.asm.core.adapters.Instructions;
 import kpan.uti_alsofluids.asm.core.adapters.MyClassVisitor;
 import kpan.uti_alsofluids.asm.core.adapters.ReplaceInstructionsAdapter;
 import net.minecraftforge.fml.common.Loader;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.MethodVisitor;
 
 public class TF_GuiCraft__ {
 
@@ -27,7 +28,7 @@ public class TF_GuiCraft__ {
 									Instructions.create()
 											.invokeStatic("appeng.util.Platform", "getItemDisplayName", AsmUtil.toMethodDesc(AsmTypes.STRING, AsmTypes.OBJECT)),
 									Instructions.create()
-											.invokeStatic("com/glodblock/github/coremod/CoreModHooks", "displayFluid", AsmUtil.toMethodDesc(AsmTypes.ITEMSTACK, AsmTypes.ITEMSTACK))//2重に呼んでも問題ない
+											.invokeStatic("com/glodblock/github/coremod/CoreModHooks", "displayFluid", AsmUtil.toMethodDesc(AsmTypes.ITEMSTACK, AsmTypes.ITEMSTACK))// 2重に呼んでも問題ない
 											.invokeStatic(HOOK, "getBothNames", AsmUtil.toMethodDesc(AsmTypes.STRING, AsmTypes.OBJECT)));
 						} else {
 							mv = new ReplaceInstructionsAdapter(mv, name,

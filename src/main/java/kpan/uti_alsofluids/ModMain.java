@@ -1,5 +1,8 @@
 package kpan.uti_alsofluids;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import gregtech.GTInternalTags;
 import kpan.uti_alsofluids.proxy.CommonProxy;
 import kpan.uti_alsofluids.util.handlers.RegistryHandler;
@@ -12,8 +15,6 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 @Mod(
 		modid = ModTagsGenerated.MOD_ID,

@@ -1,20 +1,21 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
+import java.util.ArrayList;
+import javax.annotation.Nonnull;
+
 import com.google.common.collect.Lists;
-import kpan.uti_alsofluids.asm.core.adapters.Instructions.Instr;
 import org.objectweb.asm.Handle;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
-import javax.annotation.Nonnull;
-import java.util.ArrayList;
+import kpan.uti_alsofluids.asm.core.adapters.Instructions.Instr;
 
 public class ReplaceInstructionsAdapter extends MyMethodVisitor {
 
 	protected final Instructions targets;
 	protected final Instructions instructions;
-	protected final ArrayList<Instr> holds = Lists.newArrayList();//Java7との互換性のために、ダイヤモンド演算子を使用してない
+	protected final ArrayList<Instr> holds = Lists.newArrayList();// Java7との互換性のために、ダイヤモンド演算子を使用してない
 
 	private int maxMatched = 0;
 
@@ -131,7 +132,7 @@ public class ReplaceInstructionsAdapter extends MyMethodVisitor {
 	}
 	@Override
 	public void visitLocalVariable(String name, String desc, String signature, Label start, Label end, int index) {
-		//これは最後のLOCALVARIABLEで呼ばれる
+		// これは最後のLOCALVARIABLEで呼ばれる
 		flushVisits();
 		super.visitLocalVariable(name, desc, signature, start, end, index);
 	}

@@ -1,9 +1,10 @@
 package kpan.uti_alsofluids.asm.core;
 
-import com.google.common.io.CharSource;
-import net.minecraftforge.fml.common.asm.transformers.AccessTransformer;
-
 import java.io.IOException;
+
+import com.google.common.io.CharSource;
+
+import net.minecraftforge.fml.common.asm.transformers.AccessTransformer;
 
 public class AccessTransformerForMixin extends AccessTransformer {
 

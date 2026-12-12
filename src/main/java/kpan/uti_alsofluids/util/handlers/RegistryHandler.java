@@ -54,7 +54,7 @@ public class RegistryHandler {
 	public static void onDataSerializerRegister(RegistryEvent.Register<DataSerializerEntry> event) {
 	}
 
-	//モデル登録時
+	// モデル登録時
 	@SubscribeEvent
 	public void onModelRegister(ModelRegistryEvent event) {
 	}

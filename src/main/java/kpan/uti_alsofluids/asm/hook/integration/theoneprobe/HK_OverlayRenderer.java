@@ -1,5 +1,10 @@
 package kpan.uti_alsofluids.asm.hook.integration.theoneprobe;
 
+import java.util.List;
+import javax.annotation.Nullable;
+
+import org.apache.commons.lang3.tuple.Pair;
+
 import kpan.uti_alsofluids.asm.hook.LocalizedName;
 import kpan.uti_alsofluids.config.ConfigHolder;
 import kpan.uti_alsofluids.util.MyReflectionHelper;
@@ -20,10 +25,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
-import org.apache.commons.lang3.tuple.Pair;
-
-import javax.annotation.Nullable;
-import java.util.List;
 
 public class HK_OverlayRenderer {
 

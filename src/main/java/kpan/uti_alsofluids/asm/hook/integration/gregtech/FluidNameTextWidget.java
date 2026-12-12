@@ -1,5 +1,10 @@
 package kpan.uti_alsofluids.asm.hook.integration.gregtech;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
+
 import gregtech.api.gui.IRenderContext;
 import gregtech.api.gui.widgets.AdvancedTextWidget;
 import gregtech.api.gui.widgets.TankWidget;
@@ -18,16 +23,11 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.stream.Collectors;
-
 public class FluidNameTextWidget extends AdvancedTextWidget {
 
 	private final int color;
-	private List<ITextComponent> usNameText = new ArrayList<>();//client
-	private List<ITextComponent> localizedNameText = null;//client
+	private List<ITextComponent> usNameText = new ArrayList<>();// client
+	private List<ITextComponent> localizedNameText = null;// client
 
 	public FluidNameTextWidget(int xPosition, int yPosition, Consumer<List<ITextComponent>> text, int color) {
 		super(xPosition, yPosition, text, color);

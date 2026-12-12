@@ -1,13 +1,14 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
+import javax.annotation.Nullable;
+
 import com.google.common.collect.HashBiMap;
-import kpan.uti_alsofluids.asm.core.AsmUtil;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.TypePath;
 
-import javax.annotation.Nullable;
+import kpan.uti_alsofluids.asm.core.AsmUtil;
 
 public class MyMethodVisitor extends MethodVisitor {
 

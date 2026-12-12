@@ -1,8 +1,9 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
-import kpan.uti_alsofluids.asm.core.adapters.Instructions.Instr;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
+
+import kpan.uti_alsofluids.asm.core.adapters.Instructions.Instr;
 
 public class InjectInstructionsAdapter extends ReplaceInstructionsAdapter {
 
@@ -73,7 +74,6 @@ public class InjectInstructionsAdapter extends ReplaceInstructionsAdapter {
 
 			@Override
 			public void visitEnd() {
-				//RETURN���������Ă��ǂ��̂ŃV���[�g�J�b�g
 				if (mv != null) {
 					mv.visitEnd();
 				}
