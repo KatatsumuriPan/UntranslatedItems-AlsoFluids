@@ -82,6 +82,9 @@ dependencies {
     implementation rfg.deobf("curse.maven:ftb-library-legacy-forge-237167:2985811")
     implementation rfg.deobf("curse.maven:ftb-quests-forge-289412:3156637")
     implementation rfg.deobf("curse.maven:better-questing-238856:2950248")
+    implementation rfg.deobf("curse.maven:wireless-crafting-terminal-244559:2830252")
+    implementation rfg.deobf("curse.maven:wireless-fluid-terminal-304022:2830253")
+    implementation rfg.deobf("curse.maven:wireless-pattern-terminal-324495:2830255")
 
     implementation rfg.deobf("curse.maven:had-enough-items-557549:9641480") //4.38.1
     implementation rfg.deobf("curse.maven:the-one-probe-community-edition-885670:9174145")
@@ -89,6 +92,8 @@ dependencies {
     runtimeOnly rfg.deobf("curse.maven:codechicken-lib-1-8-242818:2779848") //gtceu
     runtimeOnly rfg.deobf("curse.maven:item-filters-309674:3003364") //ftbq
     runtimeOnly rfg.deobf("curse.maven:better-questing-standard-expansion-238857:2863771") //bq
+    runtimeOnly rfg.deobf("curse.maven:p455w0rds-library-255232:2830265") //wct,wft,wpt
+    runtimeOnly rfg.deobf("curse.maven:ae2wtlib-304024:2830114") //wct,wft,wpt
 }
 
 // Need reobfJar to use uber jars, so dependencies that are shaded in are present
