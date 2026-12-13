@@ -51,26 +51,10 @@ public class ASMTransformer implements IClassTransformer {
 		try {
 			if (bytes == null)
 				return bytes;
-			if (transformedName.equals("mcjty.theoneprobe.rendering.OverlayRenderer")) {
-				ClassReader cr = new ClassReader(bytes);
-				ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
-				ClassVisitor cv = cw;
-				cv = TF_OverlayRenderer.appendVisitor(cv, transformedName); // 液体を表示した時
-				cr.accept(cv, 0);
-				return cw.toByteArray();
-			}
-			if (transformedName.equals("mezz.jei.plugins.vanilla.ingredients.fluid.FluidStackRenderer")) {
-				ClassReader cr = new ClassReader(bytes);
-				ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
-				ClassVisitor cv = cw;
-				cv = TF_FluidStackRenderer.appendVisitor(cv, transformedName); // guiの液体
-				cr.accept(cv, 0);
-				return cw.toByteArray();
-			}
 			// byte配列を読み込み、利用しやすい形にする。
 			ClassReader cr = new ClassReader(bytes);
 			// これのvisitを呼ぶことによって情報が溜まっていく。
-			ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_FRAMES);// maxStack,maxLocal,frameの全てを計算
+			ClassWriter cw = new MyClassWriter(); // ClassWriter.COMPUTE_FRAMES=maxStack,maxLocal,frameの全てを計算
 			// Adapterを通して書き換え出来るようにする。
 			ClassVisitor cv = cw;
 			cv = rearrangeThisAfterDeobfuscation(cv, transformedName);
@@ -96,6 +80,8 @@ public class ASMTransformer implements IClassTransformer {
 			cv = TF_TankWidget.appendVisitor(cv, transformedName); // 液体スロットのツールチップ
 			cv = TF_PhantomFluidWidget.appendVisitor(cv, transformedName); // クリエイティブタンクのスロットのツールチップ
 			cv = TF_PanelFluidSlot.appendVisitor(cv, transformedName); // 液体クエストのホバー時のツールチップ
+			cv = TF_FluidStackRenderer.appendVisitor(cv, transformedName); // guiの液体
+			cv = TF_OverlayRenderer.appendVisitor(cv, transformedName); // 液体を表示した時
 
 			if (cv == cw)
 				return bytes;
