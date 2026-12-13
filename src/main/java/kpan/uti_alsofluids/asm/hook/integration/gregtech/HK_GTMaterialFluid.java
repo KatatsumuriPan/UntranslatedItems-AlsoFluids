@@ -3,7 +3,7 @@ package kpan.uti_alsofluids.asm.hook.integration.gregtech;
 import bre.nti.LanguageMapUs;
 import gregtech.api.fluids.GTFluid.GTMaterialFluid;
 import kpan.uti_alsofluids.ModMain;
-import kpan.uti_alsofluids.util.MyReflectionHelper;
+import kpan.uti_alsofluids.util.ReflectionUtil;
 import net.minecraft.client.resources.I18n;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -58,7 +58,7 @@ public class HK_GTMaterialFluid {
 			localizedName = I18n.format(materialFluid.getMaterial().getUnlocalizedName());
 		}
 
-		String translationKey = MyReflectionHelper.getPrivateField(materialFluid, "translationKey");
+		String translationKey = ReflectionUtil.getPrivateField(materialFluid, "translationKey");
 		if (translationKey != null) {
 			return I18n.format(translationKey, localizedName);
 		}

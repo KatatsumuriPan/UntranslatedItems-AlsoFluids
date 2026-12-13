@@ -12,8 +12,8 @@ public class AccessTransformerForMixin extends AccessTransformer {
 	private static boolean callSuper = false;
 
 
-	public static void toPublic(String deobfOwner, String srgMethodName, String deobfMethodDesc) {
-		String rule = "public " + deobfOwner + " " + srgMethodName + deobfMethodDesc;
+	public static void toPublic(String owner, String srgMethodName, String methodDesc) {
+		String rule = "public " + owner + " " + srgMethodName + methodDesc;
 		callSuper = true;
 		INSTANCE.processATFile(CharSource.wrap(rule));
 		callSuper = false;

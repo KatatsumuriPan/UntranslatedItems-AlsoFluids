@@ -7,34 +7,36 @@ import javax.annotation.Nullable;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 
-import kpan.uti_alsofluids.asm.core.AsmUtil;
-import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper;
-import kpan.uti_alsofluids.asm.core.MyAsmNameRemapper.MethodRemap;
-
 public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 
-	protected final String runtimeName;
-	protected final String runtimeDesc;
+	protected final String runtimeMethodName;
+	@Nullable
+	protected String methodDesc = null;
 	protected int access;
 	@Nullable
-	protected String runtimeGenerics;
+	protected String generics;
 	@Nullable
-	protected String[] runtimeExceptions;// RuntimeExceptionではなくExceptionのRuntime名
+	protected String[] exceptions;
+	protected boolean useDesc = false;
 	protected boolean useAccess = false;
 	protected boolean useGenerics = false;
 	protected boolean useExceptions = false;
 
 	private boolean found = false;
 
-	public ReplaceMethodAdapter(ClassVisitor cv, MethodRemap method) {
-		super(cv, method.mcpMethodName + " " + method.deobfMethodDesc);
-		runtimeName = MyAsmNameRemapper.runtimeMethod(method);
-		runtimeDesc = AsmUtil.runtimeDesc(method.deobfMethodDesc);
+	public ReplaceMethodAdapter(ClassVisitor cv, String runtimeMethodName) {
+		super(cv, runtimeMethodName);
+		this.runtimeMethodName = runtimeMethodName;
 	}
-	public ReplaceMethodAdapter(ClassVisitor cv, String runtimeMethodName, String runtimeDesc) {
-		super(cv, runtimeMethodName + " " + runtimeDesc);
-		runtimeName = runtimeMethodName;
-		this.runtimeDesc = runtimeDesc;
+	public ReplaceMethodAdapter(ClassVisitor cv, String runtimeMethodName, String methodDesc) {
+		super(cv, runtimeMethodName + " " + methodDesc);
+		this.runtimeMethodName = runtimeMethodName;
+		setDesc(methodDesc);
+	}
+	@SuppressWarnings("unused")
+	public void setDesc(String methodDesc) {
+		this.methodDesc = methodDesc;
+		useDesc = true;
 	}
 	@SuppressWarnings("unused")
 	public void setAccess(int access) {
@@ -42,13 +44,13 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 		useAccess = true;
 	}
 	@SuppressWarnings("unused")
-	public void setGenerics(String deobfGenerics) {
-		runtimeGenerics = AsmUtil.runtimeMethodGenerics(deobfGenerics);
+	public void setGenerics(String generics) {
+		this.generics = generics;
 		useGenerics = true;
 	}
 	@SuppressWarnings("unused")
-	public void setExceptions(String[] deobfExceptions) {
-		runtimeExceptions = AsmUtil.runtimeExceptions(deobfExceptions);
+	public void setExceptions(String[] exceptions) {
+		this.exceptions = exceptions;
 		useExceptions = true;
 	}
 
@@ -56,12 +58,14 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 	public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
 		if (isTarget(access, name, desc, signature, exceptions)) {
 			found = true;
+			if (!useDesc)
+				methodDesc = desc;
 			if (!useAccess)
 				this.access = access;
 			if (!useGenerics)
-				runtimeGenerics = signature;
+				generics = signature;
 			if (!useExceptions)
-				runtimeExceptions = exceptions;
+				this.exceptions = exceptions;
 			return null;// 既存のを削除、visitEndで追加
 		} else
 			return super.visitMethod(access, name, desc, signature, exceptions);
@@ -70,7 +74,7 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 	@Override
 	public void visitEnd() {
 		if (found) {
-			MethodVisitor mv = super.visitMethod(access, runtimeName, runtimeDesc, runtimeGenerics, runtimeExceptions);
+			MethodVisitor mv = super.visitMethod(access, runtimeMethodName, methodDesc, generics, exceptions);
 			if (mv != null) {
 				mv.visitCode();
 				methodBody(mv);
@@ -85,29 +89,27 @@ public abstract class ReplaceMethodAdapter extends MyClassVisitor {
 	protected abstract void methodBody(MethodVisitor mv);
 
 	private boolean isTarget(int access, String name, String desc, String signature, String[] exceptions) {
-		if (!name.equals(runtimeName))
+		if (!name.equals(runtimeMethodName))
 			return false;
 
-		if (runtimeDesc != null && !desc.equals(runtimeDesc))
-			return false;
+		if (useDesc) {
+			if (methodDesc != null && !desc.equals(methodDesc))
+				return false;
+		}
 
 		if (useAccess) {
 			if (access != this.access)
 				return false;
 		}
 		if (useGenerics) {
-			if (!equals(signature, runtimeGenerics))
+			if (!Objects.equals(signature, generics))
 				return false;
 		}
 		if (useExceptions) {
-			if (!Arrays.equals(exceptions, runtimeExceptions))
+			if (!Arrays.equals(exceptions, this.exceptions))
 				return false;
 		}
 		return true;
-	}
-	// Java7との互換性のために、Objects.equalsを使用してない
-	private static boolean equals(Object a, Object b) {
-		return Objects.equals(a, b);
 	}
 
 }

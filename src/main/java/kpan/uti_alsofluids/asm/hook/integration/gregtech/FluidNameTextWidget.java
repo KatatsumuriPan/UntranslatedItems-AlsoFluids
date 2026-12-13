@@ -12,7 +12,7 @@ import gregtech.api.util.Position;
 import gregtech.api.util.Size;
 import kpan.uti_alsofluids.asm.hook.LocalizedName;
 import kpan.uti_alsofluids.config.ConfigHolder;
-import kpan.uti_alsofluids.util.MyReflectionHelper;
+import kpan.uti_alsofluids.util.ReflectionUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiUtilRenderComponents;
@@ -185,7 +185,7 @@ public class FluidNameTextWidget extends AdvancedTextWidget {
 	}
 
 	private static FluidStack getLastTankInFluid(TankWidget tankWidget) {
-		return MyReflectionHelper.getPrivateField(tankWidget, "lastFluidInTank");
+		return ReflectionUtil.getPrivateField(tankWidget, "lastFluidInTank");
 	}
 
 }

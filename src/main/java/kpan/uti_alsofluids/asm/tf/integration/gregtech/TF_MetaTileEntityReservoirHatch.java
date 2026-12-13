@@ -31,9 +31,9 @@ public class TF_MetaTileEntityReservoirHatch {
 										.aload(0)
 										.aload(5)
 										.label(10)
-										.invokespecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
+										.invokeSpecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
 										.ldcInsn(0xFFFFFF)
-										.invokespecial("gregtech/api/gui/widgets/AdvancedTextWidget", "<init>", "(IILjava/util/function/Consumer;I)V")
+										.invokeSpecial("gregtech/api/gui/widgets/AdvancedTextWidget", "<init>", "(IILjava/util/function/Consumer;I)V")
 								,
 								Instructions.create()
 										.typeInsn(Opcodes.NEW, FLUID_NAME_TEXT_WIDGET)
@@ -43,9 +43,9 @@ public class TF_MetaTileEntityReservoirHatch {
 										.aload(0)
 										.aload(5)
 										.label(10)
-										.invokespecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
+										.invokeSpecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
 										.ldcInsn(0xFFFFFF)
-										.invokespecial(FLUID_NAME_TEXT_WIDGET, "<init>", "(IILjava/util/function/Consumer;I)V")
+										.invokeSpecial(FLUID_NAME_TEXT_WIDGET, "<init>", "(IILjava/util/function/Consumer;I)V")
 						);
 						success();
 					}

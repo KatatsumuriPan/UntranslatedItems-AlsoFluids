@@ -21,11 +21,11 @@ public class MyTextifier extends Textifier {
 		if (!AsmUtil.isDeobfEnvironment()) {
 			buf.append('\t');
 			buf.append("//");
-			buf.append(MyAsmNameRemapper.getClassDeobfName(owner));
+			buf.append(owner);
 			buf.append('.');
-			buf.append(MyAsmNameRemapper.obf2SrgFieldName(owner, name));
+			buf.append(name); // srgName
 			buf.append(' ');
-			buf.append(AsmUtil.deobfDesc(desc));
+			buf.append(desc);
 		}
 		buf.append('\n');
 		text.add(buf.toString());

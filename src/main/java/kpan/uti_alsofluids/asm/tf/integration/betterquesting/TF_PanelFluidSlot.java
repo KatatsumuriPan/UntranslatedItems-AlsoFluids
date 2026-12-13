@@ -25,13 +25,13 @@ public class TF_PanelFluidSlot {
 				if ("setStoredValue".equals(name) && desc.equals(AsmUtil.toMethodDesc(TARGET, AsmTypes.FLUIDSTACK))) {
 					mv = InjectInstructionsAdapter.after(mv, name
 							, Instructions.create()
-									.invokeVirtual(AsmTypes.FLUIDSTACK, "getLocalizedName", AsmUtil.composeRuntimeMethodDesc(AsmTypes.STRING))
-									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.composeRuntimeMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
+									.invokeVirtual(AsmTypes.FLUIDSTACK, "getLocalizedName", AsmUtil.toMethodDesc(AsmTypes.STRING))
+									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.toMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
 									.insn(Opcodes.POP)
 							, Instructions.create()
 									.aload(1)
 									.aload(2)
-									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.composeRuntimeMethodDesc(AsmTypes.VOID, AsmTypes.FLUIDSTACK, AsmTypes.LIST))
+									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.toMethodDesc(AsmTypes.VOID, AsmTypes.FLUIDSTACK, AsmTypes.LIST))
 					);
 					success();
 				}

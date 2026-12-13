@@ -1,9 +1,10 @@
 package kpan.uti_alsofluids.asm.core;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 import javax.annotation.Nullable;
 
-import org.apache.commons.lang3.NotImplementedException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -30,64 +31,6 @@ public class AsmUtil {
 			return false;
 		}
 		return true;
-	}
-
-	// MethodDescにも使用可能
-	public static String obfDesc(String deobfDesc) {
-		StringBuilder sb = new StringBuilder(deobfDesc.length());
-		boolean object = false;
-		StringBuilder sb_object = new StringBuilder();
-		for (int i = 0; i < deobfDesc.length(); i++) {
-			char c = deobfDesc.charAt(i);
-			if (object) {
-				if (c == ';') {
-					String name = MyAsmNameRemapper.getClassObfName(sb_object.toString());
-					sb.append('L');
-					sb.append(name);
-					sb.append(';');
-					object = false;
-					sb_object.setLength(0);
-				} else {
-					sb_object.append(c);
-				}
-			} else {
-				if (c == 'L') {
-					object = true;
-				} else {
-					sb.append(c);
-				}
-			}
-		}
-		return sb.toString();
-	}
-
-	// MethodDescにも使用可能
-	public static String deobfDesc(String obfDesc) {
-		StringBuilder sb = new StringBuilder(obfDesc.length());
-		boolean object = false;
-		StringBuilder sb_object = new StringBuilder();
-		for (int i = 0; i < obfDesc.length(); i++) {
-			char c = obfDesc.charAt(i);
-			if (object) {
-				if (c == ';') {
-					String name = MyAsmNameRemapper.getClassDeobfName(sb_object.toString());
-					sb.append('L');
-					sb.append(name);
-					sb.append(';');
-					object = false;
-					sb_object.setLength(0);
-				} else {
-					sb_object.append(c);
-				}
-			} else {
-				if (c == 'L') {
-					object = true;
-				} else {
-					sb.append(c);
-				}
-			}
-		}
-		return sb.toString();
 	}
 
 	public static String toMethodDesc(Object returnType, Object... rawDesc) {
@@ -139,26 +82,6 @@ public class AsmUtil {
 		return new TraceMethodVisitor(mv, p);
 	}
 
-	// MethodDescにも使用可能
-	public static String runtimeDesc(String deobfDesc) {
-		if (isDeobfEnvironment())
-			return deobfDesc;
-		else
-			return obfDesc(deobfDesc);
-	}
-
-	public static String composeRuntimeMethodDesc(Object deobfReturnType, Object... deobfParams) {
-		return runtimeDesc(toMethodDesc(deobfReturnType, deobfParams));
-	}
-
-	public static String runtimeMethodGenerics(String deobfGenerics) {
-		throw new NotImplementedException("TODO");// TODO
-	}
-
-	public static String[] runtimeExceptions(String[] deobfExceptions) {
-		throw new NotImplementedException("TODO");// TODO
-	}
-
 	public static int toLoadOpcode(String desc) {
 		switch (desc) {
 			case AsmTypes.BOOL:
@@ -207,6 +130,43 @@ public class AsmUtil {
 				return Opcodes.DRETURN;
 			default:
 				return Opcodes.ARETURN;
+		}
+	}
+
+	public static String insertToMethodDesc(String methodDesc, int index, String desc) {
+		List<String> list = decomposeMethodDesc(methodDesc);
+		String returnDesc = list.remove(list.size() - 1);
+		if (index < 0)
+			index += list.size() + 1;
+		list.add(index, desc);
+		return toMethodDesc(returnDesc, list.toArray());
+	}
+
+	public static List<String> decomposeMethodDesc(String methodDesc) {
+		if (methodDesc.charAt(0) != '(')
+			throw new IllegalArgumentException("無効なMethodDesc：" + methodDesc);
+		List<String> res = new ArrayList<>();
+		int i = 1;
+		int startIdx = -1;
+		while (true) {
+			switch (methodDesc.charAt(i)) {
+				case ')' -> {
+					res.add(methodDesc.substring(i + 1));// 戻り値は最後
+					return res;
+				}
+				case 'L' -> {
+					startIdx = i;
+				}
+				case ';' -> {
+					res.add(methodDesc.substring(startIdx, i + 1));
+					startIdx = -1;
+				}
+				default -> {
+					if (startIdx == -1)
+						res.add(String.valueOf(methodDesc.charAt(i)));
+				}
+			}
+			i++;
 		}
 	}
 

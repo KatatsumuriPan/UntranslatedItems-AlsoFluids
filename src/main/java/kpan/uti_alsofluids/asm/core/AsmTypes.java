@@ -5,6 +5,8 @@ import java.util.List;
 
 import kpan.uti_alsofluids.ModTagsGenerated;
 
+
+@SuppressWarnings("unused")
 public class AsmTypes {
 
 	public static final String HOOK = ModTagsGenerated.ROOT_PACKAGE.replace('.', '/') + "/asm/hook/";
@@ -61,7 +63,7 @@ public class AsmTypes {
 		return sb.toString();
 	}
 	public static String listGenerics(String desc) {
-		return "Ljava/util/List<" + AsmUtil.toDesc(desc) + ">;";
+		return "L" + LIST + "<" + AsmUtil.toDesc(desc) + ">;";
 	}
 
 	public static class MethodDesc {

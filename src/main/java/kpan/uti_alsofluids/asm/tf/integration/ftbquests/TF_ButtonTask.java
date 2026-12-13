@@ -29,19 +29,19 @@ public class TF_ButtonTask {
 							Instructions.create()
 									.aload(0)
 									.aload(2)
-									.invokeStatic(HOOK, "onConstruct", AsmUtil.composeRuntimeMethodDesc(AsmTypes.VOID, TARGET, "com.feed_the_beast.ftbquests.quest.task.Task")));
+									.invokeStatic(HOOK, "onConstruct", AsmUtil.toMethodDesc(AsmTypes.VOID, TARGET, "com.feed_the_beast.ftbquests.quest.task.Task")));
 					success();
 				}
 				if ("addMouseOverText".equals(name)) {
 					mv = InjectInstructionsAdapter.after(mv, name
 							, Instructions.create()
-									.invokeVirtual(TARGET, "getTitle", AsmUtil.composeRuntimeMethodDesc(AsmTypes.STRING))
-									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.composeRuntimeMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
+									.invokeVirtual(TARGET, "getTitle", AsmUtil.toMethodDesc(AsmTypes.STRING))
+									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.toMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
 									.insn(Opcodes.POP)
 							, Instructions.create()
 									.aload(0)
 									.aload(1)
-									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.composeRuntimeMethodDesc(AsmTypes.VOID, TARGET, AsmTypes.LIST))
+									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.toMethodDesc(AsmTypes.VOID, TARGET, AsmTypes.LIST))
 					);
 					success();
 				}

@@ -6,6 +6,7 @@ import com.google.common.collect.HashBiMap;
 import org.objectweb.asm.AnnotationVisitor;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.TypePath;
 
 import kpan.uti_alsofluids.asm.core.AsmUtil;
@@ -19,17 +20,19 @@ public class MyMethodVisitor extends MethodVisitor {
 
 	protected final HashBiMap<Label, Integer> labels = HashBiMap.create();
 
-	public MyMethodVisitor(MethodVisitor mv, String nameForDebug) { this(mv, nameForDebug, 1); }
-	public MyMethodVisitor(MethodVisitor mv, String nameForDebug, int successExpected) { this(mv, nameForDebug, successExpected, successExpected); }
-	public MyMethodVisitor(MethodVisitor mv, String nameForDebug, int successExpectedMinInclusive, int successExpectedMaxInclusive) {
+	public MyMethodVisitor(MethodVisitor mv, String nameForDebug) {
 		super(AsmUtil.ASM_VER, mv);
 		this.nameForDebug = nameForDebug;
-		this.successExpectedMinInclusive = Math.max(successExpectedMinInclusive, 0);
-		this.successExpectedMaxInclusive = Math.max(successExpectedMaxInclusive, 0);
+		setSuccessExpected(1);
 	}
 	public MyMethodVisitor setSuccessExpected(int successExpected) {
 		setSuccessExpectedMin(successExpected);
 		setSuccessExpectedMax(successExpected);
+		return this;
+	}
+	public MyMethodVisitor setSuccessExpected(int successExpectedMinInclusive, int successExpectedMaxInclusive) {
+		setSuccessExpectedMin(successExpectedMinInclusive);
+		setSuccessExpectedMax(successExpectedMaxInclusive);
 		return this;
 	}
 	public MyMethodVisitor setSuccessExpectedMin(int minInclusive) {
@@ -53,6 +56,26 @@ public class MyMethodVisitor extends MethodVisitor {
 		if (label == null)
 			throw new RuntimeException("Label：L" + index + " is not found.");
 		return label;
+	}
+
+	// apiがASM4でもこっちを使ってほしいので少し処理改造
+	@Override
+	public void visitMethodInsn(int opcode, String owner, String name, String desc, boolean itf) {
+		if (api < Opcodes.ASM5) {
+			if (itf != (opcode == Opcodes.INVOKEINTERFACE)) {
+				throw new IllegalArgumentException(
+						"INVOKESPECIAL/STATIC on interfaces require ASM 5");
+			}
+		}
+		if (mv != null) {
+			mv.visitMethodInsn(opcode, owner, name, desc, itf);
+		}
+	}
+
+	@SuppressWarnings("deprecation")
+	@Override
+	public void visitMethodInsn(int opcode, String owner, String name, String desc) {
+		visitMethodInsn(opcode, owner, name, desc, opcode == Opcodes.INVOKEINTERFACE);
 	}
 
 	@Override
