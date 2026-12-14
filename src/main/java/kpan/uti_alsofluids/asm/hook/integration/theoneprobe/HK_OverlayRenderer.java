@@ -1,8 +1,13 @@
 package kpan.uti_alsofluids.asm.hook.integration.theoneprobe;
 
+import java.util.List;
+import javax.annotation.Nullable;
+
+import org.apache.commons.lang3.tuple.Pair;
+
 import kpan.uti_alsofluids.asm.hook.LocalizedName;
 import kpan.uti_alsofluids.config.ConfigHolder;
-import kpan.uti_alsofluids.util.MyReflectionHelper;
+import kpan.uti_alsofluids.util.ReflectionUtil;
 import mcjty.theoneprobe.api.IElement;
 import mcjty.theoneprobe.api.IOverlayStyle;
 import mcjty.theoneprobe.api.TextStyleClass;
@@ -20,10 +25,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
-import org.apache.commons.lang3.tuple.Pair;
-
-import javax.annotation.Nullable;
-import java.util.List;
 
 public class HK_OverlayRenderer {
 
@@ -62,7 +63,7 @@ public class HK_OverlayRenderer {
 		if (!(element instanceof ElementHorizontal))
 			return null;
 		ElementHorizontal horizontal = (ElementHorizontal) element;
-		List<IElement> children_h = MyReflectionHelper.getPrivateField(AbstractElementPanel.class, horizontal, "children");
+		List<IElement> children_h = ReflectionUtil.getPrivateField(AbstractElementPanel.class, horizontal, "children");
 		if (children_h.size() != 2)
 			return null;
 		if (!(children_h.get(0) instanceof ElementItemStack) && !(children_h.get(0) instanceof ElementIcon))
@@ -70,7 +71,7 @@ public class HK_OverlayRenderer {
 		if (!(children_h.get(1) instanceof ElementVertical))
 			return null;
 		ElementVertical vertical = (ElementVertical) children_h.get(1);
-		List<IElement> children_v = MyReflectionHelper.getPrivateField(AbstractElementPanel.class, vertical, "children");
+		List<IElement> children_v = ReflectionUtil.getPrivateField(AbstractElementPanel.class, vertical, "children");
 		if (children_v.size() != 2)
 			return null;
 		return children_v;

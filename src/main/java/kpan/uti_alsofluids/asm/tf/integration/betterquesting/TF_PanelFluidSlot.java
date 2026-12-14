@@ -1,13 +1,14 @@
 package kpan.uti_alsofluids.asm.tf.integration.betterquesting;
 
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
 import kpan.uti_alsofluids.asm.core.AsmTypes;
 import kpan.uti_alsofluids.asm.core.AsmUtil;
 import kpan.uti_alsofluids.asm.core.adapters.InjectInstructionsAdapter;
 import kpan.uti_alsofluids.asm.core.adapters.Instructions;
 import kpan.uti_alsofluids.asm.core.adapters.MyClassVisitor;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
 
 public class TF_PanelFluidSlot {
 
@@ -24,13 +25,13 @@ public class TF_PanelFluidSlot {
 				if ("setStoredValue".equals(name) && desc.equals(AsmUtil.toMethodDesc(TARGET, AsmTypes.FLUIDSTACK))) {
 					mv = InjectInstructionsAdapter.after(mv, name
 							, Instructions.create()
-									.invokeVirtual(AsmTypes.FLUIDSTACK, "getLocalizedName", AsmUtil.composeRuntimeMethodDesc(AsmTypes.STRING))
-									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.composeRuntimeMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
+									.invokeVirtual(AsmTypes.FLUIDSTACK, "getLocalizedName", AsmUtil.toMethodDesc(AsmTypes.STRING))
+									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.toMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
 									.insn(Opcodes.POP)
 							, Instructions.create()
 									.aload(1)
 									.aload(2)
-									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.composeRuntimeMethodDesc(AsmTypes.VOID, AsmTypes.FLUIDSTACK, AsmTypes.LIST))
+									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.toMethodDesc(AsmTypes.VOID, AsmTypes.FLUIDSTACK, AsmTypes.LIST))
 					);
 					success();
 				}

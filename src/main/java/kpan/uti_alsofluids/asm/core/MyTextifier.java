@@ -1,14 +1,14 @@
 package kpan.uti_alsofluids.asm.core;
 
-import org.objectweb.asm.util.Textifier;
-
 import javax.annotation.Nullable;
+
+import org.objectweb.asm.util.Textifier;
 
 public class MyTextifier extends Textifier {
 	private final @Nullable String methodName;
 
 	public MyTextifier(@Nullable String methodName) {
-		super(AsmUtil.ASM_VER);//引数アリじゃないとException投げる
+		super(AsmUtil.ASM_VER);// 引数アリじゃないとException投げる
 		this.methodName = methodName;
 	}
 	@Override
@@ -21,11 +21,11 @@ public class MyTextifier extends Textifier {
 		if (!AsmUtil.isDeobfEnvironment()) {
 			buf.append('\t');
 			buf.append("//");
-			buf.append(MyAsmNameRemapper.getClassDeobfName(owner));
+			buf.append(owner);
 			buf.append('.');
-			buf.append(MyAsmNameRemapper.obf2SrgFieldName(owner, name));
+			buf.append(name); // srgName
 			buf.append(' ');
-			buf.append(AsmUtil.deobfDesc(desc));
+			buf.append(desc);
 		}
 		buf.append('\n');
 		text.add(buf.toString());

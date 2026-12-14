@@ -1,34 +1,38 @@
 package kpan.uti_alsofluids.asm.core.adapters;
 
-import com.google.common.collect.Lists;
-import kpan.uti_alsofluids.asm.core.adapters.Instructions.Instr;
+import java.util.ArrayList;
+import java.util.function.Function;
+import javax.annotation.Nonnull;
+
 import org.objectweb.asm.Handle;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
 
-import javax.annotation.Nonnull;
-import java.util.ArrayList;
+import kpan.uti_alsofluids.asm.core.adapters.Instructions.Instr;
 
 public class ReplaceInstructionsAdapter extends MyMethodVisitor {
 
 	protected final Instructions targets;
-	protected final Instructions instructions;
-	protected final ArrayList<Instr> holds = Lists.newArrayList();//Java7との互換性のために、ダイヤモンド演算子を使用してない
+	protected final Function<ArrayList<Instr>, Instructions> instructionFactory;
+	protected final ArrayList<Instr> holds = new ArrayList<>();
 
 	private int maxMatched = 0;
 
-	public ReplaceInstructionsAdapter(@Nonnull MethodVisitor mv, String name, Instructions targets, Instructions instructions) {
-		super(mv, name);
+	public ReplaceInstructionsAdapter(@Nonnull MethodVisitor mv, String nameForDebug, Instructions targets, Instructions instructions) {
+		this(mv, nameForDebug, targets, instrs -> instructions);
+	}
+
+	public ReplaceInstructionsAdapter(@Nonnull MethodVisitor mv, String nameForDebug, Instructions targets, Function<ArrayList<Instr>, Instructions> instructionFactory) {
+		super(mv, nameForDebug);
 		this.targets = targets;
-		this.instructions = instructions;
+		this.instructionFactory = instructionFactory;
 	}
 
 	protected final boolean check(Instr instr) {
 		Instr instr2 = targets.get(holds.size());
 		instr2.solveLabel(this);
+		holds.add(instr);
 		if (instr.equals(instr2)) {
-			holds.add(instr);
 			if (holds.size() == targets.size()) {
 				visitAllInstructions();
 				holds.clear();
@@ -45,6 +49,7 @@ public class ReplaceInstructionsAdapter extends MyMethodVisitor {
 					return true;
 				}
 			}
+			holds.remove(holds.size() - 1);
 			flushVisits();
 			return false;
 		}
@@ -60,7 +65,7 @@ public class ReplaceInstructionsAdapter extends MyMethodVisitor {
 	}
 
 	protected void visitAllInstructions() {
-		for (Instr instruction : instructions) {
+		for (Instr instruction : instructionFactory.apply(holds)) {
 			instruction.visit(mv, this);
 		}
 	}
@@ -131,24 +136,19 @@ public class ReplaceInstructionsAdapter extends MyMethodVisitor {
 	}
 	@Override
 	public void visitLocalVariable(String name, String desc, String signature, Label start, Label end, int index) {
-		//これは最後のLOCALVARIABLEで呼ばれる
+		// これは最後のLOCALVARIABLEで呼ばれる
 		flushVisits();
 		super.visitLocalVariable(name, desc, signature, start, end, index);
 	}
 	@Override
 	public void visitLookupSwitchInsn(Label dflt, int[] keys, Label[] labels) {
-		flushVisits();
-		super.visitLookupSwitchInsn(dflt, keys, labels);
+		if (!check(Instr.lookupSwicthInsn(dflt, keys, labels)))
+			super.visitLookupSwitchInsn(dflt, keys, labels);
 	}
 	@Override
 	public void visitMethodInsn(int opcode, String owner, String name, String desc, boolean itf) {
-		if (api < Opcodes.ASM5 || !check(Instr.methodInsn(opcode, owner, name, desc, itf)))
+		if (!check(Instr.methodInsn(opcode, owner, name, desc, itf)))
 			super.visitMethodInsn(opcode, owner, name, desc, itf);
-	}
-	@Override
-	public void visitMethodInsn(int opcode, String owner, String name, String desc) {
-		if (api >= Opcodes.ASM5 || !check(Instr.methodInsn(opcode, owner, name, desc, opcode == Opcodes.INVOKEINTERFACE)))
-			super.visitMethodInsn(opcode, owner, name, desc);
 	}
 	@Override
 	public void visitMultiANewArrayInsn(String desc, int dims) {

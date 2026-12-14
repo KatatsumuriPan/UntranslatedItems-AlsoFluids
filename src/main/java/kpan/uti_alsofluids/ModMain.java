@@ -1,43 +1,38 @@
 package kpan.uti_alsofluids;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import gregtech.GTInternalTags;
 import kpan.uti_alsofluids.proxy.CommonProxy;
 import kpan.uti_alsofluids.util.handlers.RegistryHandler;
 import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
-import net.minecraftforge.fml.common.Mod.Instance;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
-//文字コードをMS932にすると日本語ベタ打ちしたものがゲーム時に文字化けしないが
-//色々と問題があるので
-//.langをちゃんと使うのを推奨
-
-@Mod(modid = ModTagsGenerated.MODID, name = ModTagsGenerated.MODNAME
-		, guiFactory = ModTagsGenerated.MODGROUP + ".config.ModGuiFactory"
-		, dependencies = "required-client:untranslateditems@[1.0.0,);"
-		+ "after:gregtech@[" + GTInternalTags.VERSION + ",);"
-		, acceptableRemoteVersions = ModTagsGenerated.VERSION_MAJOR + "." + ModTagsGenerated.VERSION_MINOR
-//
-//, serverSideOnly = true //サーバーのみにする場合に必要(acceptableRemoteVersionsを*に変えないとダメ)、デバッグ時はオフにする
+@Mod(
+		modid = ModTagsGenerated.MOD_ID,
+		name = ModTagsGenerated.MOD_NAME,
+		version = ModTagsGenerated.VERSION,
+		acceptableRemoteVersions = ModTagsGenerated.ACCEPTABLE_REMOTE_VERSIONS,
+		dependencies = "required-client:untranslateditems@[1.0.0,);"
+				+ "after:gregtech@[" + GTInternalTags.VERSION + ",);",
+		guiFactory = ModTagsGenerated.ROOT_PACKAGE + ".config.ModGuiFactory"
 )
 public class ModMain {
 
-	@Instance
-	public static ModMain instance;
+	public static final Logger LOGGER = LogManager.getLogger(ModTagsGenerated.MOD_SHORT_NAME);
 
 	@SidedProxy(clientSide = ModReference.CLIENT_PROXY_CLASS, serverSide = ModReference.COMMON_PROXY_CLASS)
 	public static CommonProxy proxy;
 
 	public static MinecraftServer server;
-	public static final Logger LOGGER = LogManager.getLogger();
 
 	@EventHandler
 	public static void preInit(FMLPreInitializationEvent event) {
@@ -57,4 +52,5 @@ public class ModMain {
 	public static void onServerAboutToStart(FMLServerAboutToStartEvent event) {
 		server = event.getServer();
 	}
+
 }

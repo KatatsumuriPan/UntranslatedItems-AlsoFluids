@@ -1,12 +1,12 @@
 package kpan.uti_alsofluids.asm.hook.integration.gregtech;
 
+import java.util.List;
+
 import kpan.uti_alsofluids.asm.hook.LocalizedName;
 import kpan.uti_alsofluids.config.ConfigHolder;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
-
-import java.util.List;
 
 public class HK_TankWidget {
 

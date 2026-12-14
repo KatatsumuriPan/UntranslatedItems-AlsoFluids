@@ -1,6 +1,11 @@
 # Change Log
 
-### [1.12.2-forge-1.9.0](https://github.com/KatatsumuriPan/UntranslatedItems-AlsoFluids/releases/tag/1.12.2-forge-1.9.0) - 2024-12-10
+### [1.12.2-forge-1.10.0](https://github.com/KatatsumuriPan/UntranslatedItems-AlsoFluids/releases/tag/1.12.2-forge-1.10.0) - 2026-12-13
+
+- Minor optimization to reduce memory usage.
+- (Upgrade RFG to 2.x.)
+
+### [1.12.2-forge-1.9.0](https://github.com/KatatsumuriPan/UntranslatedItems-AlsoFluids/releases/tag/1.12.2-forge-1.9.0) - 2026-12-10
 
 - Fix crashing bug with Had Enough Items 4.38.1.
 

@@ -1,14 +1,15 @@
 package kpan.uti_alsofluids.asm.tf.integration.ftbquests;
 
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
 import kpan.uti_alsofluids.asm.core.AsmTypes;
 import kpan.uti_alsofluids.asm.core.AsmUtil;
 import kpan.uti_alsofluids.asm.core.adapters.InjectInstructionsAdapter;
 import kpan.uti_alsofluids.asm.core.adapters.Instructions;
 import kpan.uti_alsofluids.asm.core.adapters.MixinAccessorAdapter;
 import kpan.uti_alsofluids.asm.core.adapters.MyClassVisitor;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
 
 public class TF_ButtonTask {
 
@@ -28,19 +29,19 @@ public class TF_ButtonTask {
 							Instructions.create()
 									.aload(0)
 									.aload(2)
-									.invokeStatic(HOOK, "onConstruct", AsmUtil.composeRuntimeMethodDesc(AsmTypes.VOID, TARGET, "com.feed_the_beast.ftbquests.quest.task.Task")));
+									.invokeStatic(HOOK, "onConstruct", AsmUtil.toMethodDesc(AsmTypes.VOID, TARGET, "com.feed_the_beast.ftbquests.quest.task.Task")));
 					success();
 				}
 				if ("addMouseOverText".equals(name)) {
 					mv = InjectInstructionsAdapter.after(mv, name
 							, Instructions.create()
-									.invokeVirtual(TARGET, "getTitle", AsmUtil.composeRuntimeMethodDesc(AsmTypes.STRING))
-									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.composeRuntimeMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
+									.invokeVirtual(TARGET, "getTitle", AsmUtil.toMethodDesc(AsmTypes.STRING))
+									.invokeInterface(AsmTypes.LIST, "add", AsmUtil.toMethodDesc(AsmTypes.BOOL, AsmTypes.OBJECT))
 									.insn(Opcodes.POP)
 							, Instructions.create()
 									.aload(0)
 									.aload(1)
-									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.composeRuntimeMethodDesc(AsmTypes.VOID, TARGET, AsmTypes.LIST))
+									.invokeStatic(HOOK, "addLocalizedLine", AsmUtil.toMethodDesc(AsmTypes.VOID, TARGET, AsmTypes.LIST))
 					);
 					success();
 				}

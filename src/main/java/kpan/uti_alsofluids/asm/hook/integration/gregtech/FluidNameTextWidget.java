@@ -1,5 +1,10 @@
 package kpan.uti_alsofluids.asm.hook.integration.gregtech;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
+
 import gregtech.api.gui.IRenderContext;
 import gregtech.api.gui.widgets.AdvancedTextWidget;
 import gregtech.api.gui.widgets.TankWidget;
@@ -7,7 +12,7 @@ import gregtech.api.util.Position;
 import gregtech.api.util.Size;
 import kpan.uti_alsofluids.asm.hook.LocalizedName;
 import kpan.uti_alsofluids.config.ConfigHolder;
-import kpan.uti_alsofluids.util.MyReflectionHelper;
+import kpan.uti_alsofluids.util.ReflectionUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiUtilRenderComponents;
@@ -18,16 +23,11 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.stream.Collectors;
-
 public class FluidNameTextWidget extends AdvancedTextWidget {
 
 	private final int color;
-	private List<ITextComponent> usNameText = new ArrayList<>();//client
-	private List<ITextComponent> localizedNameText = null;//client
+	private List<ITextComponent> usNameText = new ArrayList<>();// client
+	private List<ITextComponent> localizedNameText = null;// client
 
 	public FluidNameTextWidget(int xPosition, int yPosition, Consumer<List<ITextComponent>> text, int color) {
 		super(xPosition, yPosition, text, color);
@@ -185,7 +185,7 @@ public class FluidNameTextWidget extends AdvancedTextWidget {
 	}
 
 	private static FluidStack getLastTankInFluid(TankWidget tankWidget) {
-		return MyReflectionHelper.getPrivateField(tankWidget, "lastFluidInTank");
+		return ReflectionUtil.getPrivateField(tankWidget, "lastFluidInTank");
 	}
 
 }

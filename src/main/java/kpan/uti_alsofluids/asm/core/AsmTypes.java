@@ -1,14 +1,16 @@
 package kpan.uti_alsofluids.asm.core;
 
-import kpan.uti_alsofluids.ModTagsGenerated;
-
 import java.util.ArrayList;
 import java.util.List;
 
+import kpan.uti_alsofluids.ModTagsGenerated;
+
+
+@SuppressWarnings("unused")
 public class AsmTypes {
 
-	public static final String HOOK = ModTagsGenerated.MODGROUP.replace('.', '/') + "/asm/hook/";
-	public static final String ACC = ModTagsGenerated.MODGROUP.replace('.', '/') + "/asm/acc/";
+	public static final String HOOK = ModTagsGenerated.ROOT_PACKAGE.replace('.', '/') + "/asm/hook/";
+	public static final String ACC = ModTagsGenerated.ROOT_PACKAGE.replace('.', '/') + "/asm/acc/";
 	public static final String VOID = "V";
 	public static final String BOOL = "Z";
 	public static final String CHAR = "C";
@@ -61,7 +63,7 @@ public class AsmTypes {
 		return sb.toString();
 	}
 	public static String listGenerics(String desc) {
-		return "Ljava/util/List<" + AsmUtil.toDesc(desc) + ">;";
+		return "L" + LIST + "<" + AsmUtil.toDesc(desc) + ">;";
 	}
 
 	public static class MethodDesc {

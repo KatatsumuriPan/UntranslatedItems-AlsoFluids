@@ -15,7 +15,7 @@ public class ClientProxy extends CommonProxy {
 
 	@Override
 	public void registerMultiItemModel(Item item, int meta, String filename, String id) {
-		ModelLoader.setCustomModelResourceLocation(item, meta, new ModelResourceLocation(new ResourceLocation(ModTagsGenerated.MODID, filename), id));
+		ModelLoader.setCustomModelResourceLocation(item, meta, new ModelResourceLocation(new ResourceLocation(ModTagsGenerated.MOD_ID, filename), id));
 	}
 	@Override
 	public void registerOnlyClient() {

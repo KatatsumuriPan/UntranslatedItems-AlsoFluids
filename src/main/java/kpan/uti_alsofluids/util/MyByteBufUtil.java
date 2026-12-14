@@ -1,7 +1,6 @@
 package kpan.uti_alsofluids.util;
 
 import java.nio.charset.StandardCharsets;
-
 import javax.annotation.Nullable;
 
 import io.netty.buffer.ByteBuf;
@@ -21,7 +20,7 @@ public class MyByteBufUtil {
 	}
 
 	public static void writeVarIntAsShort(ByteBuf buf, int value) {
-		//15bit目が延長フラグ
+		// 15bit目が延長フラグ
 		while (true) {
 			if ((value & ~0x7fff) == 0) {
 				buf.writeShort(value);
@@ -81,7 +80,7 @@ public class MyByteBufUtil {
 
 	public static int readVarIntAsShort(ByteBuf buf) {
 		int value = 0;
-		for (int exp = 0;; exp++) {
+		for (int exp = 0; ; exp++) {
 			short v = buf.readShort();
 			value |= (v & 0x7fff) << exp * 15;
 			if ((v & 0x8000) == 0)

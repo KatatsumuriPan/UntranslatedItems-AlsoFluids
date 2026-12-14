@@ -1,5 +1,7 @@
 package kpan.uti_alsofluids.asm.hook.integration.theoneprobe;
 
+import javax.annotation.Nullable;
+
 import io.netty.buffer.ByteBuf;
 import kpan.uti_alsofluids.asm.hook.LocalizedName;
 import kpan.uti_alsofluids.config.ConfigHolder;
@@ -7,8 +9,6 @@ import kpan.uti_alsofluids.util.MyByteBufUtil;
 import mcjty.theoneprobe.api.IElement;
 import mcjty.theoneprobe.apiimpl.client.ElementTextRender;
 import net.minecraftforge.fluids.FluidStack;
-
-import javax.annotation.Nullable;
 
 public class ElementFluidBlockLabel implements IElement {
 

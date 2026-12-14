@@ -1,13 +1,14 @@
 package kpan.uti_alsofluids.asm.tf.integration.gregtech;
 
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
 import kpan.uti_alsofluids.asm.core.AsmTypes;
 import kpan.uti_alsofluids.asm.core.adapters.Instructions;
 import kpan.uti_alsofluids.asm.core.adapters.Instructions.OpcodeInt;
 import kpan.uti_alsofluids.asm.core.adapters.MyClassVisitor;
 import kpan.uti_alsofluids.asm.core.adapters.ReplaceInstructionsAdapter;
-import org.objectweb.asm.ClassVisitor;
-import org.objectweb.asm.MethodVisitor;
-import org.objectweb.asm.Opcodes;
 
 public class TF_MetaTileEntityReservoirHatch {
 
@@ -30,9 +31,9 @@ public class TF_MetaTileEntityReservoirHatch {
 										.aload(0)
 										.aload(5)
 										.label(10)
-										.invokespecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
+										.invokeSpecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
 										.ldcInsn(0xFFFFFF)
-										.invokespecial("gregtech/api/gui/widgets/AdvancedTextWidget", "<init>", "(IILjava/util/function/Consumer;I)V")
+										.invokeSpecial("gregtech/api/gui/widgets/AdvancedTextWidget", "<init>", "(IILjava/util/function/Consumer;I)V")
 								,
 								Instructions.create()
 										.typeInsn(Opcodes.NEW, FLUID_NAME_TEXT_WIDGET)
@@ -42,9 +43,9 @@ public class TF_MetaTileEntityReservoirHatch {
 										.aload(0)
 										.aload(5)
 										.label(10)
-										.invokespecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
+										.invokeSpecial(TARGET, "getFluidNameText", "(Lgregtech/api/gui/widgets/TankWidget;)Ljava/util/function/Consumer;")
 										.ldcInsn(0xFFFFFF)
-										.invokespecial(FLUID_NAME_TEXT_WIDGET, "<init>", "(IILjava/util/function/Consumer;I)V")
+										.invokeSpecial(FLUID_NAME_TEXT_WIDGET, "<init>", "(IILjava/util/function/Consumer;I)V")
 						);
 						success();
 					}
