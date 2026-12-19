@@ -1,5 +1,9 @@
 # Change Log
 
+### [1.12.2-forge-1.10.1](https://github.com/KatatsumuriPan/UntranslatedItems-AlsoFluids/releases/tag/1.12.2-forge-1.10.1) - 2026-12-19
+
+- Fix a crashing bug with Cleanroom Loader (related to Foundation).
+
 ### [1.12.2-forge-1.10.0](https://github.com/KatatsumuriPan/UntranslatedItems-AlsoFluids/releases/tag/1.12.2-forge-1.10.0) - 2026-12-13
 
 - Minor optimization to reduce memory usage.

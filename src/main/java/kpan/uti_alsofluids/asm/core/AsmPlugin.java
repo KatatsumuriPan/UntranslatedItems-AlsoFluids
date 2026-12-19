@@ -18,7 +18,7 @@ public class AsmPlugin implements IFMLLoadingPlugin {
 	}
 
 	@Override
-	public String[] getASMTransformerClass() { return new String[]{ASMTransformer.class.getName()}; }
+	public String[] getASMTransformerClass() { return null; } // こっちだとobf_name
 
 	@Override
 	public String getModContainerClass() { return null; }
@@ -31,6 +31,10 @@ public class AsmPlugin implements IFMLLoadingPlugin {
 	public void injectData(Map<String, Object> data) { }
 
 	@Override
-	public String getAccessTransformerClass() { return null; }
+	public String getAccessTransformerClass() {
+		// 本当はAccessTransformerではないが、難読化解除後名（deobf/srg_name）でアクセスしたいのでこちらに書く
+		// 多少治安が悪いが、GroovyScriptやBubblesEXもやってるし良いんじゃね？
+		return ASMTransformer.class.getName();
+	}
 
 }
